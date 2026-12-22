@@ -209,7 +209,8 @@ jQuery(document).ready(function (jQuery) {
 
 	 */
 
-	jQuery('.notice_avoid_yes').on('click', function () {
+	jQuery(document).on('click', '.notice_avoid_yes', function () {
+		var $notice = jQuery(this).closest('.admin_notice_hide');
 
 		jQuery(".admin_notice_hide").css("display", "none");
 
@@ -222,6 +223,7 @@ jQuery(document).ready(function (jQuery) {
 			data: {
 
 				action: 'avoid_admin_notice',
+				nonce: $notice.attr('data-nonce')
 
 			},
 
@@ -276,6 +278,7 @@ jQuery(document).ready(function (jQuery) {
 			data: {
 
 				action: 'avoid_admin_notice',
+				nonce: $notice.attr('data-nonce')
 
 			},
 
@@ -305,7 +308,8 @@ jQuery(document).ready(function (jQuery) {
 
 	 */
 
-	jQuery('#ww_loan_calculator_response_yes').on('click', function () {
+	jQuery(document).on('click', '#ww_loan_calculator_response_yes', function () {
+		var $notice = jQuery(this).closest('.admin_notice_hide');
 
 		jQuery(".admin_notice_hide").hide()
 
@@ -318,21 +322,22 @@ jQuery(document).ready(function (jQuery) {
 			data: {
 
 				action: 'plugin_notice_review_yes',
+				nonce: $notice.attr('data-nonce')
 
 			},
 
 			success: function (response) {
 
-				if (response.success == true) {
+				var type = response.success ? 'success' : 'warning';
 
-					jQuery(".admin_notice_hide").hide();
+				jQuery('<div>', { 'class': 'notice inline notice-' + type })
+					.append(jQuery('<p>').text(response.data.message))
+					.insertBefore($notice);
 
-					window.open('https://wordpress.org/plugins/loan-calculator-wp/#reviews', '_blank')
-
+				if (response.success) {
+					$notice.hide();
+					window.open('https://wordpress.org/plugins/loan-calculator-wp/#reviews', '_blank');
 				}
-
-				jQuery(".admin_notice_hide").hide()
-
 			}
 
 		});
@@ -849,25 +854,25 @@ jQuery(document).ready(function (jQuery) {
 		jQuery('#repayment_frequency_order').val(selectedKeys.join(','));
 	}
 
-				    // Init sortable with drag handle
+	// Init sortable with drag handle
 	jQuery('#sortable-enabled').sortable({
 		handle: '.drag-handle',
 		update: updateOrderField
 	});
 
-				    // When checkbox toggled
+	// When checkbox toggled
 	jQuery('.toggle-repayment').on('change', function() {
 		var li = jQuery(this).closest('li');
 
 		if (this.checked) {
-				            // Add drag handle span if missing
+			// Add drag handle span if missing
 			if (li.find('.drag-handle').length === 0) {
 				li.prepend('<span class=\"drag-handle\" title=\"Drag to reorder\">⋮⋮</span>');
 			}
 			li.css('cursor', 'auto');
 			jQuery('#sortable-enabled').append(li);
 		} else {
-				            // Remove drag handle
+			// Remove drag handle
 			li.find('.drag-handle').remove();
 			li.css('cursor', 'default');
 			jQuery('#sortable-disabled').append(li);
@@ -875,7 +880,7 @@ jQuery(document).ready(function (jQuery) {
 		updateOrderField();
 	});
 
-				    // Set initial cursor & drag handle states
+	// Set initial cursor & drag handle states
 	jQuery('#sortable-disabled li').css('cursor', 'default').find('.drag-handle').remove();
 	jQuery('#sortable-enabled li').css('cursor', 'auto').each(function() {
 		if (jQuery(this).find('.drag-handle').length === 0) {

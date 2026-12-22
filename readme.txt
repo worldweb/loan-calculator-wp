@@ -8,11 +8,11 @@ Tags:              loan calculator, home loan calculator, car loan calculator, p
 Author URI:        https://worldwebtechnology.com
 Requires at least: 5.8
 Requires PHP:      7.4
-Tested up to:      6.8
-Stable tag:        2.1.0
+Tested up to:      7.2
+Stable tag:        2.2.4
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
-Version:           2.1.0
+Version:           2.2.4
 
 Loan / EMI Calculator for Home Loan and Personal Loan
 
@@ -127,6 +127,26 @@ The Loan Calculator WP Pro plugin allows you to create a wide range of advanced 
   You can enable/disable loan fee calculation from the WP admin. Go to the loan calculator > click on the "Default value settings" tab and search for "Enable Fee Calculation" and enable/disable according to your needs.
 
 == Changelog ==
+
+= 2.2.4 (December 21, 2026) =
+* Fix: Improved security of admin AJAX actions by adding capability checks and nonce verification to prevent unauthorized users from modifying plugin notice settings.
+* Compatibility with the latest WordPress version (7.2)
+
+= 2.2.3 (August 31, 2026) =
+* Improvement: Added "6" as a selectable value for Maximum Loan Term in the
+  admin settings.
+* Fix: Repayment frequency options no longer show 0 payments when the loan
+  term is too short for the selected frequency.
+
+= 2.2.2 (July 21, 2026) =
+* Add: Ability to change the labels of the Repayment Frequency options.
+
+= 2.2.1 (June 30, 2026) =
+* Compatibility with the latest WordPress version (7.0)
+
+= 2.2.0 (April 27, 2026) =
+* Fix: Compatibility issue with PHP version 8.4
+* Fix: Compatibility with the latest WordPress version (6.9.4)
 
 = 2.1.0 (October 27, 2025) =
 * Add: Ability to reorder Repayment Frequency options

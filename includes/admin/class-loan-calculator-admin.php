@@ -55,20 +55,21 @@ if (!class_exists('WW_Loan_Calculator_Admin_Pages')) {
 
 		public function loan_calculator_wp_admin_notice() {
 			if (is_plugin_active('loan-calculator-wp/loan-calculator-wp.php')) {
-				if (is_admin()) {
+				if (is_admin() && current_user_can('manage_options')) {
 					global $pagenow;
 					if ($pagenow === 'index.php' || (isset($_GET['page']) && $_GET['page'] === 'ww_loan_calculator_page')) { // phpcs:ignore
-						$avoid_notice = get_option('lc_avoid_notice');
-						$display_notice_yes = get_option('lc_rating_notice');
-						$last_notice_timestamp = get_option('last_notice_timestamp');
-						$future_popup_date = strtotime("+7 days",$last_notice_timestamp);
+						$user_id = get_current_user_id();
+						$avoid_notice = (int) get_user_meta($user_id, 'lc_avoid_notice', true);
+						$display_notice_yes = (int) get_user_meta($user_id, 'lc_rating_notice', true);
+						$last_notice_timestamp = (int) get_user_meta($user_id, 'last_notice_timestamp', true);
+						$future_popup_date = strtotime("+7 days", $last_notice_timestamp);
 						$current_time = strtotime('now');
 
 						if (get_option('plugin_activation_time')) {
 							if ($display_notice_yes == 0 && $avoid_notice == 0) {
 								?>
 
-								<div class="admin_notice_hide notice notice-info is-dismissible">
+								<div class="admin_notice_hide notice notice-info is-dismissible" data-nonce="<?php echo esc_attr(wp_create_nonce('lc_admin_notice_nonce')); ?>">
 									<p>
 										<?php esc_html_e("You have been using Loan Calculator Plugin for a while Would you like to leave a review?", "loan-calculator-wp"); ?>
 									</p>
@@ -82,7 +83,7 @@ if (!class_exists('WW_Loan_Calculator_Admin_Pages')) {
 							} else if ($current_time >= $future_popup_date && $avoid_notice == 1) {
 								?>
 
-								<div class="admin_notice_hide notice notice-info is-dismissible">
+								<div class="admin_notice_hide notice notice-info is-dismissible" data-nonce="<?php echo esc_attr(wp_create_nonce('lc_admin_notice_nonce')); ?>">
 									<p>
 										<?php esc_html_e("You have been using Loan Calculator Plugin for a while Would you like to leave a review?", "loan-calculator-wp"); ?>
 									</p>
@@ -103,17 +104,19 @@ if (!class_exists('WW_Loan_Calculator_Admin_Pages')) {
 		public function update_user_choice_weekly() {
 			/* it's an Ajax call */
 			if (defined('DOING_AJAX') && DOING_AJAX) {
-				$i = 0;
-				update_option('lc_avoid_notice', 1);
-				$get_last_notice_avoid_time = strtotime("now");
-				update_option('last_notice_timestamp', $get_last_notice_avoid_time);
-
-				$i = 1;
-				if ($i) {
-					wp_send_json_success(array('message' => 'We\'ve noted your response, Thank you for your efforts.'));
-				} else {
-					wp_send_json_error(array('message' => 'Something went wrong!'));
+				if (!check_ajax_referer('lc_admin_notice_nonce', 'nonce', false)) {
+					wp_send_json_error(array('message' => 'Security check failed. Please refresh the page and try again.'));
 				}
+
+				if (!current_user_can('manage_options')) {
+					wp_send_json_error(array('message' => 'You are not allowed to perform this action.'));
+				}
+
+				$user_id = get_current_user_id();
+				update_user_meta($user_id, 'lc_avoid_notice', 1);
+				update_user_meta($user_id, 'last_notice_timestamp', current_time('mysql'));
+
+				wp_send_json_success(array('message' => 'We\'ve noted your response, Thank you for your efforts.'));
 			} else {
 				wp_send_json_error(array('message' => 'Something went wrong!'));
 			}
@@ -122,8 +125,18 @@ if (!class_exists('WW_Loan_Calculator_Admin_Pages')) {
 		public function update_display_notice_option() {
 			/* it's an Ajax call */
 			if (defined('DOING_AJAX') && DOING_AJAX) {
-				$rating_positive = update_option('lc_rating_notice', 1);
-				if ($rating_positive == 1) {
+				if (!check_ajax_referer('lc_admin_notice_nonce', 'nonce', false)) {
+					wp_send_json_error(array('message' => 'Security check failed. Please refresh the page and try again.'));
+				}
+
+				if (!current_user_can('manage_options')) {
+					wp_send_json_error(array('message' => 'You are not allowed to perform this action.'));
+				}
+
+				$user_id = get_current_user_id();
+				$updated = update_user_meta($user_id, 'lc_rating_notice', 1);
+				// update_user_meta() also returns false when the value is already 1.
+				if ($updated || (int) get_user_meta($user_id, 'lc_rating_notice', true) === 1) {
 					wp_send_json_success(array('message' => 'Thank You!'));
 				} else {
 					wp_send_json_error(array('message' => 'Something went wrong!'));

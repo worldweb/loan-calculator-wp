@@ -41,6 +41,11 @@ jQuery(document).ready(function ($) {
       jQuery("#ballon_amounts_per").val(ballon_amounts_per_sign + "%");
     }
 
+    // NEW LINE — re-check which frequencies are still valid
+    var current_freq = jQuery("#repayment_freq option:selected").val();
+    var current_freq_v = jQuery("#loan_terms").val();
+    update_frequency_dropdown_state(current_freq, current_freq_v);
+
     var interest_rates_sign = jQuery("#interest_rates").val();
     if (!interest_rates_sign.endsWith("%")) {
       jQuery("#interest_rates").val(interest_rates_sign + "%");
@@ -2253,6 +2258,11 @@ var loan_terms_range = document.getElementById("loan_terms_range");
           ((this.value - this.min) / (this.max - this.min)) * 100
           );
       }
+
+      // NEW LINE — re-check which frequencies are still valid
+      var current_freq = jQuery("#repayment_freq option:selected").val();
+      update_frequency_dropdown_state(current_freq, this.value);
+
       this.style.background =
       "linear-gradient(to right, #555555 0%, #555555 " +
       value +
@@ -2518,6 +2528,9 @@ var loan_terms_range = document.getElementById("loan_terms_range");
       "%, " +
       setting_data.back_ground_color +
       " 100%)";
+      // ADD at the end:
+    update_frequency_dropdown_state(repayment_freq, numbers_of_payments.nop_default_value);
+
       loan_calculation_process();
     });
 
@@ -2849,6 +2862,15 @@ loan_calculation_process(); // call function
     } else {
       loan_amount = parseFloat(loan_amount.replaceAll(",", ""));
     }
+
+
+    // NEW LINE — re-check which frequencies are still valid
+    var current_freq = jQuery("#repayment_freq option:selected").val();
+    var current_freq_v = jQuery("#loan_terms").val();
+    console.log(current_freq);
+    console.log(current_freq_v);
+    update_frequency_dropdown_state(current_freq, current_freq_v);
+  
 
 
     /* down payment code start */
@@ -5083,6 +5105,11 @@ var loan_terms_range = document.getElementById("loan_terms_range");
         ((this.value - this.min) / (this.max - this.min)) * 100
         );
     }
+
+    // NEW LINE — re-check which frequencies are still valid
+    var current_freq = jQuery("#repayment_freq option:selected").val();
+    update_frequency_dropdown_state(current_freq, this.value);
+
     if (setting_data.disable_ballon_amt !== "1") {
       var ballon_amount_range = document.getElementById(
         "ballon_amount_range"
@@ -5443,6 +5470,9 @@ $(document).on("input", "#repayment_freq", function () {
   "%, #fff " +
   value1 +
   "%,  #c9a208 100%)";
+
+  // ADD at the end:
+  update_frequency_dropdown_state(repayment_freq, numbers_of_payments.nop_default_value);
 
   loan_calculation_process();
 });

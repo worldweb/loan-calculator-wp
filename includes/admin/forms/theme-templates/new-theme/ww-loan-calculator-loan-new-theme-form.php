@@ -15,6 +15,10 @@ $loan_calculator_all_setting_data = get_option('ww_loan_option');
 
 $loan_all_setting_data = apply_filters('ww_loan_calculator_all_setting_data', $loan_calculator_all_setting_data, $atts);
 
+global $ww_current_calculator_id;
+
+$ww_current_calculator_id = ! empty( $atts['id'] ) ? absint( $atts['id'] ) : 0;
+
 $remove_decimal_point = isset($loan_all_setting_data['remove_decimal_point']) ? $loan_all_setting_data['remove_decimal_point'] : "";
 $loan_all_setting_data = apply_filters('ww_loan_calculator_all_setting_data', $loan_calculator_all_setting_data, $atts);
 $select_theme = isset($loan_all_setting_data['select_theme']) ? $loan_all_setting_data['select_theme'] : "";
@@ -141,7 +145,13 @@ $disable_repayment_frequency_yearly = isset($loan_all_setting_data['disable_repa
 $get_repayment_frequency = (isset($loan_all_setting_data['repayment_frequency']) ? $loan_all_setting_data['repayment_frequency'] : "");
 
 // Dropdown Values
-$repayment_frequency_label = ww_loan_repayment_frequency_label();
+$repayment_frequency_label = array(
+    'Monthly'   => ! empty( $loan_all_setting_data['monthly_lbl'] ) ? $loan_all_setting_data['monthly_lbl'] : __( 'Monthly', 'loan-calculator-wp' ),
+    'Quarterly' => ! empty( $loan_all_setting_data['quarterly_lbl'] ) ? $loan_all_setting_data['quarterly_lbl'] : __( 'Quarterly', 'loan-calculator-wp' ),
+    'Yearly'    => ! empty( $loan_all_setting_data['yearly_lbl'] ) ? $loan_all_setting_data['yearly_lbl'] : __( 'Yearly', 'loan-calculator-wp' ),
+    'Weekly'    => ! empty( $loan_all_setting_data['weekly_lbl'] ) ? $loan_all_setting_data['weekly_lbl'] : __( 'Weekly', 'loan-calculator-wp' ),
+    'Fortnight' => ! empty( $loan_all_setting_data['fortnightly_lbl'] ) ? $loan_all_setting_data['fortnightly_lbl'] : __( 'Fortnightly', 'loan-calculator-wp' ),
+);
 
 $disable_contactus_section = isset($loan_all_setting_data['disable_contactus_section']) ? $loan_all_setting_data['disable_contactus_section'] : "";
 

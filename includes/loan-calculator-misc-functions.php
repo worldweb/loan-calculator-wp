@@ -34,19 +34,29 @@ function ww_loan_get_currency()
  * @package Loan Calculator
  * @since 1.3.4
  */
-function ww_loan_repayment_frequency_label()
-{
+function ww_loan_repayment_frequency_label( $post_id = 0 ) {
 
-	return apply_filters(
-		'ww_loan_repayment_frequency_label',
-		array(
-			'Monthly' => __('Monthly', 'loan-calculator-wp'),
-			'Quarterly' => __('Quarterly', 'loan-calculator-wp'),
-			'Yearly' => __('Yearly', 'loan-calculator-wp'),
-			'Weekly' => __('Weekly', 'loan-calculator-wp'),
-			'Fortnight' => __('Fortnightly', 'loan-calculator-wp'),
-		)
-	);
+    $options = wp_parse_args(
+        ww_get_loan_calculator_settings( $post_id ),
+        array(
+            'monthly_lbl'     => __( 'Monthly', 'loan-calculator-wp' ),
+            'quarterly_lbl'   => __( 'Quarterly', 'loan-calculator-wp' ),
+            'yearly_lbl'      => __( 'Yearly', 'loan-calculator-wp' ),
+            'weekly_lbl'      => __( 'Weekly', 'loan-calculator-wp' ),
+            'fortnightly_lbl' => __( 'Fortnightly', 'loan-calculator-wp' ),
+        )
+    );
+
+    return apply_filters(
+        'ww_loan_repayment_frequency_label',
+        array(
+            'Monthly'   => $options['monthly_lbl'],
+            'Quarterly' => $options['quarterly_lbl'],
+            'Yearly'    => $options['yearly_lbl'],
+            'Weekly'    => $options['weekly_lbl'],
+            'Fortnight' => $options['fortnightly_lbl'],
+        )
+    );
 }
 
 /**
@@ -56,19 +66,56 @@ function ww_loan_repayment_frequency_label()
  * @package Loan Calculator
  * @since 1.3.4
  */
-function ww_loan_repayment_frequency_calc_label()
-{
+function ww_loan_repayment_frequency_calc_label( $post_id = 0 ) {
 
-	return apply_filters(
-		'ww_loan_repayment_frequency_calc_label',
-		array(
-			'Monthly' => __('Monthly for ', 'loan-calculator-wp'),
-			'Quarterly' => __('Quarterly for ', 'loan-calculator-wp'),
-			'Yearly' => __('Yearly for ', 'loan-calculator-wp'),
-			'Weekly' => __('Weekly for', 'loan-calculator-wp'),
-			'Fortnight' => __('Fortnightly for', 'loan-calculator-wp'),
-		)
-	);
+    $options = wp_parse_args(
+        ww_get_loan_calculator_settings( $post_id ),
+        array(
+            'monthly_lbl'     => __( 'Monthly', 'loan-calculator-wp' ),
+            'quarterly_lbl'   => __( 'Quarterly', 'loan-calculator-wp' ),
+            'yearly_lbl'      => __( 'Yearly', 'loan-calculator-wp' ),
+            'weekly_lbl'      => __( 'Weekly', 'loan-calculator-wp' ),
+            'fortnightly_lbl' => __( 'Fortnightly', 'loan-calculator-wp' ),
+        )
+    );
+
+    return apply_filters(
+        'ww_loan_repayment_frequency_calc_label',
+        array(
+            'Monthly'   => sprintf( __( '%s for ', 'loan-calculator-wp' ), $options['monthly_lbl'] ),
+            'Quarterly' => sprintf( __( '%s for ', 'loan-calculator-wp' ), $options['quarterly_lbl'] ),
+            'Yearly'    => sprintf( __( '%s for ', 'loan-calculator-wp' ), $options['yearly_lbl'] ),
+            'Weekly'    => sprintf( __( '%s for ', 'loan-calculator-wp' ), $options['weekly_lbl'] ),
+            'Fortnight' => sprintf( __( '%s for ', 'loan-calculator-wp' ), $options['fortnightly_lbl'] ),
+        )
+    );
+}
+
+
+/**
+ * Get Loan Calculator settings.
+ *
+ * Basic  : Reads from wp_options
+ * Pro    : Reads from current calculator post meta
+ */
+function ww_get_loan_calculator_settings( $post_id = 0 ) {
+
+    global $ww_current_calculator_id;
+
+    if ( empty( $post_id ) && ! empty( $ww_current_calculator_id ) ) {
+        $post_id = $ww_current_calculator_id;
+    }
+   
+    if ( ! empty( $post_id ) ) {
+
+        $settings = get_post_meta( $post_id, 'ww_loancalc_value', true );
+
+        if ( is_array( $settings ) && ! empty( $settings ) ) {
+            return $settings;
+        }
+    }
+
+    return get_option( 'ww_loan_option', array() );
 }
 
 /**

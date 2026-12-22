@@ -49,6 +49,11 @@ $application_fee_heading = isset($loan_all_setting_data['application_fee_heading
 $monthly_fee_heading = isset($loan_all_setting_data['monthly_fee_heading']) ? $loan_all_setting_data['monthly_fee_heading'] : esc_html__('Monthly fee', 'loan-calculator-wp');
 $total_regular_fees = isset($loan_all_setting_data['total_regular_fees']) ? $loan_all_setting_data['total_regular_fees'] : "";
 $total_fees = isset($loan_all_setting_data['total_fees']) ? $loan_all_setting_data['total_fees'] : "";
+$monthly_lbl = isset($loan_all_setting_data['monthly_lbl']) ? $loan_all_setting_data['monthly_lbl'] : "Monthly";
+$quarterly_lbl = isset($loan_all_setting_data['quarterly_lbl']) ? $loan_all_setting_data['quarterly_lbl'] : "Quarterly";
+$yearly_lbl = isset($loan_all_setting_data['yearly_lbl']) ? $loan_all_setting_data['yearly_lbl'] : "Yearly";
+$weekly_lbl = isset($loan_all_setting_data['weekly_lbl']) ? $loan_all_setting_data['weekly_lbl'] : "Weekly";
+$fortnightly_lbl = isset($loan_all_setting_data['fortnightly_lbl']) ? $loan_all_setting_data['fortnightly_lbl'] : "Fortnightly";
 /* END : Amount Field Value Setting */
 /* START : Calculation Result */
 $regular_repayment_heading = isset($loan_all_setting_data['regular_repayment_heading']) ? $loan_all_setting_data['regular_repayment_heading'] : esc_html__('{frequency} Payment', 'loan-calculator-wp');
@@ -770,6 +775,7 @@ if($hide_payment_mode == '1'){
                         ?>
                         <select name="ww_loan_option[loan_term]" id="loan_term" class="regular-text">
                             <option value="<?php esc_attr_e('1', 'loan-calculator-wp'); ?>" <?php echo ($loan_term == '1') ?  esc_html("selected") : ""; ?>><?php esc_html_e('1', 'loan-calculator-wp'); ?></option>
+                            <option value="<?php esc_attr_e('6', 'loan-calculator-wp'); ?>" <?php echo ($loan_term == '6') ?  esc_html("selected") : ""; ?>><?php esc_html_e('6', 'loan-calculator-wp'); ?></option>
                             <?php
                             for ($i = 1; $i <= $loan_term_year; $i++) {
                                 $display_val = $i * 12;
@@ -786,6 +792,7 @@ if($hide_payment_mode == '1'){
                     <td>
                         <select name="ww_loan_option[loan_term_min_value]" id="loan_term_min_value" class="regular-text">
                             <option value="<?php esc_attr_e('1', 'loan-calculator-wp'); ?>" <?php echo ($loan_term_min_value == '1') ?  esc_html("selected") : ""; ?>><?php esc_html_e('1', 'loan-calculator-wp'); ?></option>
+                            <option value="<?php esc_attr_e('6', 'loan-calculator-wp'); ?>" <?php echo ($loan_term_min_value == '6') ?  esc_html("selected") : ""; ?>><?php esc_html_e('6', 'loan-calculator-wp'); ?></option>
                             <?php
                             for ($i = 1; $i <= $loan_term_year; $i++) {
                                 $display_val = $i * 12;
@@ -802,6 +809,7 @@ if($hide_payment_mode == '1'){
                     <td>
                         <select name="ww_loan_option[loan_term_max_value]" id="loan_term_max_value" class="regular-text">
                             <option value="<?php esc_attr_e('1', 'loan-calculator-wp'); ?>" <?php echo ($loan_term_max_value == '1') ?  esc_html("selected") : ""; ?>><?php esc_html_e('1', 'loan-calculator-wp'); ?></option>
+                            <option value="<?php esc_attr_e('6', 'loan-calculator-wp'); ?>" <?php echo ($loan_term_max_value == '6') ?  esc_html("selected") : ""; ?>><?php esc_html_e('6', 'loan-calculator-wp'); ?></option>
                             <?php
                             for ($i = 1; $i <= $loan_term_year; $i++) {
                                 $display_val = $i * 12;
@@ -1440,6 +1448,54 @@ if($hide_payment_mode == '1'){
                     </th>
                     <td>
                         <input type='text' name='ww_loan_option[total_fees]' id='total_fees' value='<?php echo esc_attr($total_fees, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
+                    </td>
+                </tr>
+                <tr class='repayment-frequency-section'>
+                    <td colspan="2">
+                        <h2><?php esc_html_e('Repayment Frequency Labels ', 'loan-calculator-wp'); ?> </h2>
+                         <span class="heading-tooltip-section">
+                            <?php esc_html_e('Set the repayment frequency labels', 'loan-calculator-wp'); ?>
+                        </span>
+                    </td>
+                </tr>
+                <tr id="common-heading" class=''>
+                    <th scope="row">
+                        <label for="monthly_lbl"><strong> <?php esc_html_e('Monthly Label', 'loan-calculator-wp'); ?></strong></label>
+                    </th>
+                    <td>
+                        <input type='text' name='ww_loan_option[monthly_lbl]' id='monthly_lbl' value='<?php echo esc_attr($monthly_lbl, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
+                    </td>
+                </tr>
+                <tr id="common-heading" class=''>
+                    <th scope="row">
+                        <label for="quarterly_lbl"><strong> <?php esc_html_e('Quarterly Label', 'loan-calculator-wp'); ?></strong></label>
+                    </th>
+                    <td>
+                        <input type='text' name='ww_loan_option[quarterly_lbl]' id='quarterly_lbl' value='<?php echo esc_attr($quarterly_lbl, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
+                    </td>
+                </tr>
+                <tr id="common-heading" class=''>
+                    <th scope="row">
+                        <label for="yearly_lbl"><strong> <?php esc_html_e('Yearly Label', 'loan-calculator-wp'); ?></strong></label>
+                    </th>
+                    <td>
+                        <input type='text' name='ww_loan_option[yearly_lbl]' id='yearly_lbl' value='<?php echo esc_attr($yearly_lbl, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
+                    </td>
+                </tr>
+                <tr id="common-heading" class=''>
+                    <th scope="row">
+                        <label for="weekly_lbl"><strong> <?php esc_html_e('Weekly Label', 'loan-calculator-wp'); ?></strong></label>
+                    </th>
+                    <td>
+                        <input type='text' name='ww_loan_option[weekly_lbl]' id='weekly_lbl' value='<?php echo esc_attr($weekly_lbl, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
+                    </td>
+                </tr>
+                <tr id="common-heading" class=''>
+                    <th scope="row">
+                        <label for="fortnightly_lbl"><strong> <?php esc_html_e('Fortnightly Label', 'loan-calculator-wp'); ?></strong></label>
+                    </th>
+                    <td>
+                        <input type='text' name='ww_loan_option[fortnightly_lbl]' id='fortnightly_lbl' value='<?php echo esc_attr($fortnightly_lbl, 'loan-calculator-wp'); ?>' maxlength="50" class="regular-text">
                     </td>
                 </tr>
             </tbody>

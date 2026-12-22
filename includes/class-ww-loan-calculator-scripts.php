@@ -59,6 +59,7 @@ if (!class_exists('WW_Loan_Calculator_Script')) {
 
 			$admin_setting_data = array(
 				"ajaxurl" => admin_url('admin-ajax.php'),
+				"notice_nonce" => wp_create_nonce('lc_admin_notice_nonce'),
 				"is_user_logged_in" => (is_user_logged_in()) ? true : false,
 				'enter_loan_amt_label_msg' => esc_html__('Please Enter Loan Amount Field Label', 'loan-calculator-wp'),				
 				'enter_loan_amt_msg' => esc_html__('Please Enter Loan Amount Value', 'loan-calculator-wp'),
