@@ -425,7 +425,8 @@ input[type="range"] {
 }
 
 .ctm_main_wrap .loan-text-dis.no-payment .payment-opt-drop {
-    width: 118px !important;
+
+    width: 180px;
 
     background-color: var(--calc-bg-light-color) !important;
 

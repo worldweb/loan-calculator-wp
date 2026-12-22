@@ -565,3 +565,27 @@ function cal_total_interest_on_balloon_amount(frp_option,ballon_amounts,interest
   var total_balloon_interest = (((ballon_amounts * interest) / 100) * loan_terms);
   return total_balloon_interest;
 }
+
+/* maximum 6 month payment */
+function update_frequency_dropdown_state(current_freq, current_slider_value) {
+  var months_per_payment = {
+    'Monthly': 1,
+    'Quarterly': 3,
+    'Yearly': 12,
+    'Weekly': 12 / 52,
+    'Fortnight': 12 / 26
+  };
+
+  var current_term_months = current_slider_value * months_per_payment[current_freq];
+
+  jQuery("#repayment_freq option").each(function () {
+    var opt_freq = jQuery(this).val();
+    var required_months = months_per_payment[opt_freq];
+
+    if (current_term_months >= required_months) {
+      jQuery(this).prop('disabled', false);
+    } else {
+      jQuery(this).prop('disabled', true);
+    }
+  });
+}

@@ -40,7 +40,36 @@ if (!class_exists('WW_Loan_Calculator_Public')) {
 			);
 
 			// Apply filter on ww_loan_calculator_all_setting_data
-			$loan_all_setting_data = apply_filters( 'ww_loan_calculator_all_setting_data', get_option( 'ww_loan_option' ), $atts);
+			//$loan_all_setting_data = apply_filters( 'ww_loan_calculator_all_setting_data', get_option( 'ww_loan_option' ), $atts);
+
+			// Calculator Settings
+			if ( ! empty( $atts['id'] ) ) {
+
+			    $calculator_id = absint( $atts['id'] );
+
+			    $loan_all_setting_data = get_post_meta(
+			        $calculator_id,
+			        'ww_loancalc_value',
+			        true
+			    );
+
+			    // fallback to Basic settings
+			    if ( empty( $loan_all_setting_data ) ) {
+			        $loan_all_setting_data = get_option( 'ww_loan_option' );
+			    }
+
+			} else {
+
+			    // Basic shortcode
+			    $loan_all_setting_data = get_option( 'ww_loan_option' );
+
+			}
+
+			$loan_all_setting_data = apply_filters(
+			    'ww_loan_calculator_all_setting_data',
+			    $loan_all_setting_data,
+			    $atts
+			);
 
 			// If repayment chat is enabled then only enqueue chart js
 			if (isset($loan_all_setting_data['enable_repayment_chart']) && $loan_all_setting_data['enable_repayment_chart'] == 1) { // Chart JS
@@ -102,7 +131,15 @@ if (!class_exists('WW_Loan_Calculator_Public')) {
 			$summary_chart_extra_payment_fill_color = isset($loan_all_setting_data['summary_chart_extra_payment_fill_color']) ? $loan_all_setting_data['summary_chart_extra_payment_fill_color'] : "";
 
 
-			$repay_freq_per_field_label = ww_loan_repayment_frequency_calc_label();
+			//$repay_freq_per_field_label = ww_loan_repayment_frequency_calc_label();
+
+			$repay_freq_per_field_label = array(
+			    'Monthly'   => ! empty( $loan_all_setting_data['monthly_lbl'] ) ? $loan_all_setting_data['monthly_lbl'] . ' for ' : __( 'Monthly for ', 'loan-calculator-wp' ),
+			    'Quarterly' => ! empty( $loan_all_setting_data['quarterly_lbl'] ) ? $loan_all_setting_data['quarterly_lbl'] . ' for ' : __( 'Quarterly for ', 'loan-calculator-wp' ),
+			    'Yearly'    => ! empty( $loan_all_setting_data['yearly_lbl'] ) ? $loan_all_setting_data['yearly_lbl'] . ' for ' : __( 'Yearly for ', 'loan-calculator-wp' ),
+			    'Weekly'    => ! empty( $loan_all_setting_data['weekly_lbl'] ) ? $loan_all_setting_data['weekly_lbl'] . ' for ' : __( 'Weekly for ', 'loan-calculator-wp' ),
+			    'Fortnight' => ! empty( $loan_all_setting_data['fortnightly_lbl'] ) ? $loan_all_setting_data['fortnightly_lbl'] . ' for ' : __( 'Fortnightly for ', 'loan-calculator-wp' ),
+			);
 
 			// Setting data is passed in js file using Localize
 			$setting_data = array(
@@ -200,4 +237,4 @@ if (!class_exists('WW_Loan_Calculator_Public')) {
 			add_shortcode('loan_calculator', array($this, 'ww_loan_calculator_shortcode_fn'));
 		}
 	}
-}
+} 

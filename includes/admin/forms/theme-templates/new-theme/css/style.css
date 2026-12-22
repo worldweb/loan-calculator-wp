@@ -755,7 +755,7 @@ i {
     display: none;
     width: 100%;
     float: left;
-    padding: 30px 0 15px;
+    padding: 0px 0 15px;
     box-sizing: border-box;
     background-color: #ffffff;
     margin-top: 37px;
@@ -794,6 +794,9 @@ h3 {
         transform: scale(1);
         opacity: 1;
     }
+}
+.loan-option-text-info .loan-detail-section .loan-detail-section-child .sub-main-tab .tab-content #loan-process-graph{
+    margin-left: -30px !important;
 }
 .loan-option-text-info
 .loan-detail-section
@@ -998,12 +1001,12 @@ label
 .tooltip-disp {
     position: absolute;
     left: 0;
-    top: -40px;
+    top: -24px;
     background: #737373;
-    padding: 5px 10px;
+    padding: 1px 8px;
     border-radius: 4px;
     color: #ffffff;
-    font-size: 16px;
+    font-size: 12px;
     opacity: 0;
 }
 .loan-option-text-info
@@ -1217,7 +1220,7 @@ font-size: 16px;
 display: none;
 margin-left: 10px;
 width: 25%;
-z-index: 1;
+z-index: 10;
 }
 .loan-option-text-info
 .loan-option-text-info-section
@@ -1908,11 +1911,11 @@ select#payment_type {
 .forth-row-sub-child .loan-new-theme-inner-block,
 .second-row-sub-child .loan-new-theme-inner-block,
 .fifth-row-sub-child .loan-new-theme-inner-block {
-    width: calc(60% - 15px) !important;
+    width: calc(50% - 15px) !important;
     max-width: 376px;
 }
 .col-columns-20 {
-    width: calc(40% - 15px) !important;
+    width: calc(50% - 15px) !important;
     max-width: 240px;
 }
 .loan-btn-display-value {
@@ -1922,7 +1925,7 @@ select#payment_type {
     align-items: center;
 }
 .loan-btn-display-value .loan-new-theme-inner-block {
-    width: calc(60% - 15px) !important;
+    width: calc(50% - 15px) !important;
     max-width: 376px;
 }
 .input-container {
@@ -2291,10 +2294,10 @@ span#bill_ballon_amt,span#bottom_down_payment,span#bottom_extra_payment, span#bo
     background-size: contain;
     content: "";
     position: absolute;
-    right: 20px;
+    right: 12px;
     top: 50%;
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     transform: translateY(-50%);
 }
 
@@ -2607,7 +2610,7 @@ small {
     font-size: 18px !important;
 }
 .loan-detail-section-right-content {
-    margin: 40px auto !important;
+    margin: 10px auto !important;
 }
 }
 @media (max-width: 1200px) {
@@ -3428,6 +3431,9 @@ label {
 
     .loan-detail-section-child-container .with-summary-chart .break-up-total-payment-chart-wrap {
         width: calc(100% - 15px);
+    }
+    .loan-option-text-info .loan-detail-section .loan-detail-section-child .sub-main-tab .tab-content #loan-process-graph{
+        margin-left: 0 !important;
     }
 
 }

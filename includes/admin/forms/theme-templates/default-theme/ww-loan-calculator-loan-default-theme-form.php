@@ -15,6 +15,10 @@ if (!defined('ABSPATH')) exit;
 
     $loan_all_setting_data = apply_filters('ww_loan_calculator_all_setting_data', $loan_calculator_all_setting_data, $atts);
 
+    global $ww_current_calculator_id;
+
+    $ww_current_calculator_id = ! empty( $atts['id'] ) ? absint( $atts['id'] ) : 0;
+
     // Color Properties start
     $back_ground_color = isset($loan_all_setting_data['back_ground_color']) ? $loan_all_setting_data['back_ground_color'] : "#1f497d";
     $selected_color = isset($loan_all_setting_data['selected_color']) ? $loan_all_setting_data['selected_color'] : "#1f497d";
@@ -138,7 +142,13 @@ if (!defined('ABSPATH')) exit;
     $get_repayment_frequency = (isset($loan_all_setting_data['repayment_frequency']) ? $loan_all_setting_data['repayment_frequency'] : "");
 
     // Dropdown Values
-    $repayment_frequency_label = ww_loan_repayment_frequency_label();
+    $repayment_frequency_label = array(
+        'Monthly'   => ! empty( $loan_all_setting_data['monthly_lbl'] ) ? $loan_all_setting_data['monthly_lbl'] : __( 'Monthly', 'loan-calculator-wp' ),
+        'Quarterly' => ! empty( $loan_all_setting_data['quarterly_lbl'] ) ? $loan_all_setting_data['quarterly_lbl'] : __( 'Quarterly', 'loan-calculator-wp' ),
+        'Yearly'    => ! empty( $loan_all_setting_data['yearly_lbl'] ) ? $loan_all_setting_data['yearly_lbl'] : __( 'Yearly', 'loan-calculator-wp' ),
+        'Weekly'    => ! empty( $loan_all_setting_data['weekly_lbl'] ) ? $loan_all_setting_data['weekly_lbl'] : __( 'Weekly', 'loan-calculator-wp' ),
+        'Fortnight' => ! empty( $loan_all_setting_data['fortnightly_lbl'] ) ? $loan_all_setting_data['fortnightly_lbl'] : __( 'Fortnightly', 'loan-calculator-wp' ),
+    );
 
     $disable_contactus_section = isset($loan_all_setting_data['disable_contactus_section']) ? $loan_all_setting_data['disable_contactus_section'] : "";
 
@@ -715,7 +725,7 @@ if (!defined('ABSPATH')) exit;
             <?php } ?>
         </div>
             <?php
-            $total_regular_fees_amt = round(floatval(ceil($loan_term) * 120), 2);
+            $total_regular_fees_amt = round(floatval(ceil(floatval($loan_term)) * 120), 2);
             $total_fees_amt = floatval($total_regular_fees_amt) + floatval($application_fee);
             ?>
             <?php if ($calculation_fee_setting_enable == 1) { ?>
